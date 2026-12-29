@@ -1,0 +1,5 @@
+.wc{padding:12px 0}
+.wc .toolbar h2{display:flex;gap:9px;align-items:center;font-size:19px}
+.wc .toolbar h2 svg{color:var(--gold)}
+.wc .bossLine a{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+@media(max-width:560px){.wc .toolbar{flex-wrap:wrap}.wc .bossLine a svg{display:none}.wc .specs{flex-wrap:wrap}}
