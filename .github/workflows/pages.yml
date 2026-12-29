@@ -1,0 +1,63 @@
+name: 发布团前手册
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *' # 北京时间 11:00
+
+permissions: {}
+concurrency:
+  group: raid-handbook-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: 每日核对公开数据
+        if: github.event_name != 'push'
+        run: node scripts/update.mjs --refresh
+      - name: 检查发布内容
+        run: |
+          set -eu
+          node scripts/update.mjs --check
+          for script in site/*.js; do node --check "$script"; done
+          test -s site/index.html
+          test -s site/enchant-sources.js
+      - name: 保留最新有效数据供下次更新使用
+        if: github.event_name != 'push'
+        run: |
+          set -eu
+          git add -- site/ledger.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "更新团前手册公开统计 $(date -u +%F)"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
