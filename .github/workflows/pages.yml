@@ -2,6 +2,7 @@ name: 发布团前手册
 on:
   push:
     branches: [main]
+    paths: ['site/**', 'scripts/**', '.github/workflows/pages.yml']
   workflow_dispatch:
   schedule:
     - cron: '0 3 * * *' # 北京时间 11:00
@@ -12,19 +13,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: 每日核对公开数据
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh]')
         run: node scripts/update.mjs --refresh
       - name: 检查发布内容
         run: |
@@ -33,31 +35,44 @@ jobs:
           for script in site/*.js; do node --check "$script"; done
           test -s site/index.html
           test -s site/enchant-sources.js
-      - name: 保留最新有效数据供下次更新使用
-        if: github.event_name != 'push'
+      - name: 同步有效数据和静态发布分支
         run: |
           set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- site/ledger.json
           if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m "更新团前手册公开统计 $(date -u +%F)"
-            git push origin HEAD:main
           fi
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: 发布到 GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git fetch --no-tags --depth=1 origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          dest="$RUNNER_TEMP/public-site"
+          git worktree add --detach "$dest" origin/gh-pages
+          rsync -a --delete --exclude='/.git' --exclude='/.github/' --exclude='/.nojekyll' site/ "$dest/"
+          touch "$dest/.nojekyll"
+          git -C "$dest" add -A
+          if ! git -C "$dest" diff --cached --quiet; then
+            git -C "$dest" commit -m "发布团前手册 $(git rev-parse --short HEAD)"
+          fi
+          published=$(git -C "$dest" rev-parse HEAD)
+          git push --atomic origin HEAD:refs/heads/main "$published:refs/heads/gh-pages"
+          echo "PUBLISHED_SHA=$published" >> "$GITHUB_ENV"
+      - name: 从 gh-pages 分支构建站点
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: 读回公网数据并核对发布结果
+        run: |
+          set -eu
+          base='https://josslynxiii-code.github.io/raid-handbook/'
+          for try in $(seq 1 20); do
+            sleep 10
+            if curl -fsSL --max-time 20 "${base}ledger.json?v=$PUBLISHED_SHA-$try" -o "$RUNNER_TEMP/live.json" &&
+              cmp -s site/ledger.json "$RUNNER_TEMP/live.json" &&
+              curl -fsSL --max-time 15 "${base}?v=$PUBLISHED_SHA-$try" -o "$RUNNER_TEMP/live.html" &&
+              cmp -s site/index.html "$RUNNER_TEMP/live.html"; then
+              echo "已核对公开站点 $base"
+              exit 0
+            fi
+          done
+          echo '::error::公开数据与预计版本不一致'
+          exit 1
