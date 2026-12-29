@@ -71,14 +71,20 @@ function fieldHelp(){
  modal('战场配装 · 统计口径',`<article><h3>战场实装与附魔</h3><p>${link(p.url,'Wythic 战场统计')} 从美、欧、韩服 60 级${C[cl()][0]}中按累计荣誉击杀取前 ${p.def.topN} 名。近 ${p.def.days} 天确认战场天赋的有 ${p.def.known} 人，其中 ${p.def.gearKnown} 人有装备记录。排除副本和团本搭配。低于 ${p.def.gearMinBuild} 人的流派不展示整组装备，附魔按各栏已附魔人数统计。野性德鲁伊无法区分猫与熊。</p>
  <p>战场配装与附魔共用所选流派。玩家实装没有逐件附魔记录，附魔页只展示该流派的整体统计。</p>
  <p>选择联盟或部落可切换同一对军装的名称。配对物品的百分比仍按双阵营总数计算，只有单一阵营记录的物品保留原名称。各部位独立统计，不能拼成某位玩家的完整配装。</p>
+ <h3>装备获取</h3><p>点击装备可查掉落首领、任务、专业或兑换条件。军衔套装的总价包含精良底装和无畏印记，已有底装时只需补印记。玩家实装按该玩家的阵营显示，主流配装按所选阵营显示。同名装备无法区分版本时，列出两种获取方式。</p>
+ <p>${link('https://wow.blizzard.cn/news/24303316/index.html','暴雪 · 军衔与升级')}　${link('https://wowhandbook.com/zh/pvp/vendors/','荣誉商人与价格')}　${link('https://www.wx-wow.com/db-items.html','无限物品图鉴')}　${link('https://wowforeverdb.net/zh-cn/guides/raids','团本兑换')}</p>
  <h3>个人快照</h3><p>${link(fieldPlayers()[0]?.source,'BattlePost 美服战场分榜')} 按胜场和胜率计分。这里选取榜上可核实天赋与装备的 60 级玩家，名次为该职业在采集时的顺序，R 表示角色荣誉军衔。角色页记录最后下线装备，玩家可能换过装。个人快照与战场统计独立，日期见各自页尾。</p>
  <p>${link('https://wythic.com/en/wow-forever/league/pvp','荣誉击杀榜')}　${link('https://battlepost.net/en/about','英雄榜说明')}</p></article>`)
 }
 function bgPiece(k,i){
- const a=currentField().slots[k]?.[i];if(!a)return null;
+ const entry=currentField().slots[k]?.[i];if(!entry)return null;
+ const a=fieldSources.paired(entry);
  const selected=bg.faction==='Horde'&&a.horde?a.horde:a;
- const x=itemFor(selected,k);
+ const x=fieldSources.piece(selected,k,bg.faction);
  return {...x,pct:a.pct,count:a.count,rank:i+1,source:a,base:currentField().bases[k]}
+}
+function fieldItemLabel(x){
+ return `<span class="fieldItemLabel"><strong class="${grade(x.quality)}">${esc(x.name)}</strong><span class="fieldOrigin">${esc(x.srcShort)}</span></span>`
 }
 function bgTable(q){
  const both=q.slots['two-hand']&&q.slots.mainhand;
@@ -88,7 +94,7 @@ function bgTable(q){
   const more=list.length>(pair?5:3);
   const cells=list.slice(0,pair?5:3).map((a,i)=>{
    const x=bgPiece(k,i);
-   return `<button class="equip item bgItem" ${attr('bgItem',k+'|'+i)}>${iconFor(x)}<span class="cellCopy"><strong class="${grade(x.quality)}">${esc(x.name)}</strong><b class="rateChip">${x.pct}%</b></span></button>`
+   return `<button class="equip item bgItem" ${attr('bgItem',k+'|'+i)}>${iconFor(x)}${fieldItemLabel(x)}<b class="rateChip">${x.pct}%</b></button>`
   }).join('');
   const sub=q.bases[k]?`<small>${q.bases[k]}%</small>`:pair?'<small>合并统计</small>':'';
   const lock=k==='two-hand'&&!both?`<div class="gearRow occupied"><div class="slot">副手</div><div class="noData">${ico('lock',13)}双手武器占用</div></div>`:'';
@@ -105,13 +111,13 @@ function bgItemDetail(v){
  ${alt?`<p class="subnote">阵营对应装备为 ${esc(itemFor(alt,key).name)}。穿戴率按两件合并计算。${x.source.aCount!=null?'联盟 '+x.source.aCount+' 人，部落 '+x.source.hCount+' 人。':''}</p>`:''}
  <h3>同部位战场实装</h3><div class="options">${q.slots[key].map((a,j)=>{
    const y=bgPiece(key,j);
-   return button('bgItem',key+'|'+j,iconFor(y)+`<div><strong class="${grade(y.quality)}">${esc(y.name)}</strong><small>${esc(y.src)}</small></div>`+chip(y),j===+index?'focus':'')
+   return button('bgItem',key+'|'+j,iconFor(y)+`<div><strong class="${grade(y.quality)}">${esc(y.name)}</strong><small>${esc(y.acquisition.length===1?y.src:y.srcShort+' · '+y.acquisition[0][1])}</small></div>`+chip(y),j===+index?'focus':'')
  }).join('')}</div>`,'equipmentDialog')
 }
 function playerPiece(person,k,i=0){
  const en=person.gear[k],lv=person.levels[k],many=Array.isArray(en);
  const raw=many?en[i]:en;
- return raw?itemFor({en:raw,ilvl:many?lv[i]:lv},k):null
+ return raw?fieldSources.piece({en:raw,ilvl:many?lv[i]:lv},k,person.faction):null
 }
 function personItem(v){
  const [pid,slot]=v.split('|').map(Number),person=fieldPlayers()[pid],k=orderedSlots[slot];
@@ -129,7 +135,7 @@ function playerTable(){
   const cells=chosen.map(i=>{
    const val=i+'|'+j,{x}=personItem(val);
    if(!x)return '<div class="playerEmpty">未记录副手</div>';
-   return `<button ${attr('personItem',val)} class="equip">${iconFor(x)}<strong class="${grade(x.quality)}">${esc(x.name)}</strong><small>${x.ilvl||''}</small></button>`
+   return `<button ${attr('personItem',val)} class="equip">${iconFor(x)}${fieldItemLabel(x)}<small>${x.ilvl||''}</small></button>`
   }).join('');
   return `<div class="playerRow"><span>${label}</span>${cells}</div>`
  }).join('');
@@ -180,7 +186,7 @@ function fieldTable(){
  const side=isPlayer?button('profile',bg.player,'战绩与天赋 '+ico('right',14),'linkBtn'):
    isE?(lack?'':button('copyEnch',0,ico('copy',14)+'复制常用附魔','quiet')):
    opt('bgFaction',bg.faction,[['Alliance','联盟'],['Horde','部落']],'阵营对应装备');
- let info=isPlayer?'按美服职业战场分排序 · 点击玩家名查看战绩和天赋 · 下线快照':isE?'占比按本流派各部位已附魔的人数计算，武器可能同时有临时效果。':'按穿戴率排列 · 配对军装合并统计，武器按组内比例。';
+ let info=isPlayer?'下线快照 · 点击装备查来源，点击玩家名查战绩和天赋':isE?'占比按本流派各部位已附魔的人数计算，武器可能同时有临时效果。':'点击装备查看获取详情 · 配对军装合并统计，武器按组内比例。';
  if(fieldSpec()==='druid-feral')info='野性统计不分猫熊 · '+info;
  const t=isPlayer?playerTable():lack?empty('本流派仅确认 '+q.n+' 名角色的装备，未公布'+(isE?'部位附魔':'装备统计'),'bgMode','查看玩家快照'):isE?enchantTable(q,true):bgTable(q);
  return `<section class="factual fieldSection bgSection" style="--row-count:${!isPlayer&&!isE&&q.slots.mainhand&&q.slots['two-hand']?18:17}">
@@ -205,11 +211,11 @@ function fieldHits(ids,match){
      const group=z.trees.map(k=>treeData[cl(id)][k].name).join('/');
      for(const [key,list] of Object.entries(z.slots)){
        for(const [j,y] of list.entries()){
-         const pair=y.horde?[y,y.horde]:[y];
+         const row=fieldSources.paired(y),pair=row.horde?[row,row.horde]:[row];
          for(const [h,item] of pair.entries()){
-           const x=itemFor(item,key);
-           if(match(x.name)||match(x.en)||match(x.src)||match(slotTitle(key,id))){
-             result.push({...base,key,index:i,faction:pair.length===2?(h?'Horde':'Alliance'):bg.faction,item:x,val:key+'|'+j,title:x.name,sub:C[cl(id)][0]+' · '+group+' · '+slotTitle(key,id)+' · '+y.pct+'%',rank:match(x.name)?1:2})
+           const x=fieldSources.piece(item,key,pair.length===2?(h?'Horde':'Alliance'):bg.faction);
+           if(match(x.name)||match(x.en)||match(x.src)||match(x.srcShort)||match(slotTitle(key,id))){
+             result.push({...base,key,index:i,faction:pair.length===2?(h?'Horde':'Alliance'):bg.faction,item:x,val:key+'|'+j,title:x.name,sub:C[cl(id)][0]+' · '+group+' · '+slotTitle(key,id)+' · '+y.pct+'% · '+x.srcShort,rank:match(x.name)?1:2})
            }
          }
        }

@@ -24,7 +24,7 @@ function itemSlip(d,k,brief=false){
  ${d.effect&&d.effect!==d.stats?`<div class="effect">${esc(d.effect)}</div>`:''}
  ${d.variant?'<small>同名装备可能有不同版本，未套用其他版本的属性。</small>':!stats&&!d.effect&&!d.damage?'<small>此版本暂无已核对的属性明细</small>':''}
  ${!brief&&d.setName?`<div class="setBox"><b>${esc(d.setName)}</b>${(d.setBonuses||[]).map(s=>`<small>${esc(s)}</small>`).join('')}</div>`:''}
- <div class="itemSource"><div><span>获取</span><b>${esc(d.src)}</b></div></div>
+ <div class="itemSource">${(d.acquisition||[['获取',d.src]]).map(([label,value])=>`<div><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('')}</div>
  ${brief&&!d.past&&!d.person?enchSummary(d,true,d.battle?currentField():pveData()):''}${brief&&(d.person||d.past)?'':brief&&d.donor?`<div class="footRate">补位实装　<b>${name(d.donor)}</b></div>`:brief?`<div class="footRate">${d.base?'组内穿戴率':'穿戴率'}　<b>${pctText(d)}</b></div>`:buy?`<div class="origin">${link(buy,'物品数据库')}<small>#${d.id}</small></div>`:''}
  </section>`
 }
