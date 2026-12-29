@@ -1,0 +1,253 @@
+/* Subsets of the supplied typefaces. Live names can fall back to system fonts. */
+@font-face{font-family:LedgerHei;src:url(./fonts/ledger-xihei.woff2) format("woff2");font-display:swap;font-weight:400 700}
+@font-face{font-family:LedgerLi;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF08-FF09;src:url(./fonts/ledger-libian.woff2) format("woff2");font-display:swap;font-weight:400 700}
+:root{
+ --body-face:LedgerHei,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ --title-face:LedgerLi,var(--body-face);
+ font-family:var(--body-face);
+ --muted:#a9b5c4;--dim:#929fb1;
+}
+.brand,.classes button,h1,h2,h3,.hero .specs button,.pcTitle strong,.planHead b,.pages button,.tabs button,.treeTitle,.wc .specs button{
+ font-family:var(--title-face);font-weight:400;
+}
+.brand small,.badge,.itemHead h2,.slip,.muted,.ilvl,.hero .badge,.rateChip,.pcTitle i,.progress,code,kbd{
+ font-family:var(--body-face);
+}
+.brand{letter-spacing:.04em}
+.brand small{letter-spacing:.14em}
+.hero h1{font-weight:400}
+.classes button{font-size:18px}
+.pages button,.tabs button{font-size:17px}
+.planHead b{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.quickReport,.headGoal,.sourceArea{display:none}
+.gearRow.occupied .noData{grid-column:2 / -1}
+.gearRow.occupied{color:var(--muted)}
+@media(max-width:900px){
+ .classes button{font-size:16px}
+ .pages button,.tabs button{font-size:15px}
+ .hero .specs button{font-size:16px;padding:4px 10px}
+ .gearRow.paired:not(.openRow) .item:nth-child(n+4){display:none}
+ .gearRow.occupied .noData{grid-column:1/-1}
+ .gearRow.occupied{display:none}
+ .planToolbar{flex-wrap:wrap;row-gap:8px}
+ .factual .left:has(.linkBtn) .sampleBtn{display:none}
+}
+@media(max-width:550px){
+ .planToolbar .planTools{justify-content:space-between}
+ .planToolbar .planTools button{padding-inline:4px}
+ .planToolbar .planTools .showAll,.planToolbar .planTools .linkBtn{padding-inline:0}
+ .planHead b{font-size:16px}
+ .pages,.tabs{gap:13px}
+ .hero .specs button{padding:4px 8px;font-size:15px}
+}
+@media(max-width:440px){
+ .pages,.tabs{gap:10px}
+ .pages button{font-size:14px}
+ .tabs button{font-size:14px}
+ .tabbar{gap:6px}
+ .progress{gap:3px}
+ .progress svg{display:none}
+ .hero .specs button{padding:4px 7px;font-size:14px}
+ .planToolbar .planTools{width:100%}
+}
+@media(max-width:370px){
+ .pages,.tabs{gap:7px}
+ .tabs button,.pages button{font-size:13px}
+ .progress{display:none}
+}
+
+/* Keep controls in a single row. The available height, not screen diagonal,
+   determines the size of the banner, controls, and gear icons. */
+@media(min-width:901px){
+ :root{
+  --sb:clamp(166px,14.5vw,222px);--gutter:clamp(14px,2vw,40px);
+  --nav-h:clamp(34px,7dvh - 6px,60px);
+  --inset:clamp(4px,3dvh - 13px,20px);
+  --banner:clamp(40px,12dvh - 32px,104px);
+  --priority:clamp(24px,4.2dvh,43px);
+  --tabs-h:clamp(29px,5.2dvh,54px);
+  --tools-h:clamp(31px,7dvh - 11px,58px);
+  --head-h:clamp(21px,3.7dvh,37px);
+  --bar-font:clamp(15px,2.22dvh,19px);
+ }
+ aside{padding-inline:clamp(9px,1vw,16px)}
+ .brand{gap:10px;padding:clamp(10px,2.2dvh,23px) 4px;font-size:clamp(22px,1.85vw,27px);line-height:1.1}
+ .brand img{width:clamp(30px,2.7vw,40px)}
+ .brand small{font-size:12px;margin-top:5px;line-height:1.25}
+ .sideLabel{padding:6px 8px 10px}
+ .classes{gap:clamp(2px,.56dvh,6px)}
+ .classes button{font-size:clamp(17px,1.4vw,20px);gap:clamp(7px,.8vw,13px);padding:clamp(4px,1dvh - 2px,9px) 9px}
+ .classes .portrait{width:clamp(28px,4.5dvh,39px);height:clamp(28px,4.5dvh,39px)}
+ .bottom{padding:12px 6px 17px;gap:10px}
+ .bottom span{padding-top:10px}
+ header{height:var(--nav-h)}
+ .pages button,.tabs button{font-size:var(--bar-font);gap:7px}
+ .search{height:clamp(26px,4.2dvh,36px);padding:0 10px}
+ main:has(>.hero){padding-top:var(--inset)}
+ .hero{border-radius:10px}
+ .heroBody{height:var(--banner);padding:0 clamp(14px,1.45vw,25px);flex-direction:row;align-items:center;gap:clamp(16px,2vw,40px)}
+ .hero h1{font-size:clamp(26px,4.2dvh,39px);gap:11px;white-space:nowrap;line-height:1.12}
+ .hero h1 .portrait{height:clamp(25px,4.35dvh,42px);width:clamp(25px,4.35dvh,42px);border-radius:6px}
+ .hero .badge{font-size:13px;padding:3px 7px;line-height:1.15}
+ .hero .specs{margin:0;gap:8px}
+ .hero .specs button{height:clamp(28px,4.2dvh,40px);min-height:0;line-height:1.1;font-size:clamp(16px,2.35dvh,20px);padding:0 clamp(11px,1.35vw,22px)}
+ .heroArt{right:0;width:clamp(355px,43%,610px);height:var(--banner)}
+ .heroArt:after{background-position-y:calc(-13cqw - var(--y)*67.333cqw + var(--banner)*.5)}
+ .heroArt:before{background:linear-gradient(90deg,#1e2027 0%,transparent 47%)}
+ .priorities{height:var(--priority);flex-wrap:nowrap;gap:1.35vw;padding:0 1.45vw;line-height:1.2}
+ .prioLine{font-size:14px;gap:.55vw;flex-wrap:nowrap}
+ .prioLabel,.prioNote{font-size:13px}
+ .tabbar{height:var(--tabs-h)}
+ .progress{font-size:13px}
+ .gearPage main{--row-count:17}
+ .gearPage :is(.factual,.preArea){
+  /* Leave clearance for the private-site control in the lower right.
+     Mixed weapon statistics have a separate two-hander comparison group. */
+  --table-body:calc(100dvh - var(--nav-h) - var(--inset) - var(--banner) - var(--priority) - var(--tabs-h) - var(--tools-h) - var(--head-h) - 4px - 60px);
+  --row-h:clamp(19px,var(--table-body) / var(--row-count),64px);
+  --ico:clamp(15px,var(--row-h) * .73,36px);
+  --gear-name:clamp(14px,1.1vw,16px);
+  --slot-w:clamp(78px,6.4vw,98px);
+  --cell-padding:clamp(6px,.8vw,15px);
+  display:flex;flex-direction:column;
+ }
+ .gearPage .toolbar,.planToolbar{
+  order:-2;margin:0;height:var(--tools-h);padding:0;gap:14px;flex-wrap:nowrap;
+ }
+ .gearPage .toolbar :is(.left,.right){flex-wrap:nowrap}
+ .gearPage .select,.gearPage .showAll,.gearPage .planTools button{
+  min-height:0;height:clamp(24px,var(--tools-h) - 10px,34px);line-height:1.15;font-size:13px
+ }
+ .gearPage .select select{padding-block:2px}
+ .gearPage .planTools button{padding-block:0}
+ .gearPage .select{max-width:clamp(134px,15vw,235px)}
+ .gearPage .planTools:first-child{gap:clamp(12px,1.8vw,26px)}
+ .quickReport{display:inline-flex}
+ .gearPage .factual .table,.preArea .planTable{order:-1;border-radius:9px}
+ .gearPage .sampleNote{margin:9px 0 0;padding-right:164px;gap:8px}
+ .gearPage .subnote{margin-top:5px}
+ .gearPage .factual .subnote{padding-right:164px}
+ .gearPage .factual .gearRow{
+  padding:0 6px 0 0;
+  grid-template-columns:var(--slot-w) minmax(0,1fr) 38px;
+  min-height:var(--row-h);
+ }
+ .gearPage .factual .gearRow.th,.planHead{min-height:var(--head-h);height:var(--head-h);font-size:13px;letter-spacing:0}
+ .gearPage .gearRow .slot,.gearPage .gearRow.th>span:first-child,.planSlot,.planHead>span{
+  padding-left:var(--cell-padding);font-size:14px;line-height:1.2;white-space:nowrap
+ }
+ .gearPage .gearRow .slot,.planSlot{color:#c9d4e1}
+ .gearPage .gearRow.th>span:first-child,.planHead>span{font-size:13px;letter-spacing:0}
+ .gearPage .itemGrid{gap:0}
+ .gearPage .gearRow:not(.th) .itemGrid{grid-auto-rows:minmax(calc(var(--row-h) - 1px),auto)}
+ .gearPage .th .itemGrid span{padding-inline:var(--cell-padding)}
+ .gearPage .gearRow:not(.paired) .slot small{margin:0 0 0 6px;display:inline;font-size:12px;line-height:1.2}
+ .gearPage .paired .slot small{margin-top:2px;font-size:12px}
+ .gearPage .gearRow.paired .endcell button{display:none}
+ .gearPage .paired .item:nth-child(n+4){border-top:1px solid #ffffff0c}
+ .gearPage .gearRow .noData,.planRow .lockedCell{padding:0 var(--cell-padding);line-height:1.25;font-size:13px;justify-content:flex-start;gap:6px}
+ .gearPage .fold{min-width:25px;min-height:0;height:clamp(17px,var(--row-h) - 5px,26px);border-radius:5px;font-size:12px;line-height:1}
+ .gearPage .factual .gearRow .item.equip,.planRow .planItem{
+  display:flex;flex-flow:row nowrap;align-items:center;padding:0 var(--cell-padding);gap:clamp(6px,.68vw,12px);
+  line-height:1.2;border-radius:0;min-width:0;
+ }
+ .gearPage .factual .gearRow .item.equip{border-left:1px solid #ffffff0d}
+ .gearPage .equip .gameIcon{height:var(--ico);width:var(--ico);border-radius:clamp(3px,.5dvh,6px)}
+ .gearPage .equip .gameIcon.noIcon{font-size:12px}
+ .gearPage .equip:hover{background:#d6e4ff12}
+ .gearPage .equip:focus-visible{outline:1px solid var(--gold);outline-offset:-1px}
+ .gearPage .factual .cellCopy,.planRow .piText{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+ .gearPage .factual .cellTitle{display:contents}
+ .gearPage .gearRow .item.equip strong,.planRow .piText strong{
+  white-space:nowrap;flex:none;font-size:var(--gear-name);line-height:1.17;font-weight:500;
+ }
+ .gearPage .rateChip{color:#81d6bc;line-height:1.1;font-size:clamp(12px,.98vw,14px);font-weight:500;order:3;margin-left:auto}
+ .gearPage .rateChip i{font-size:11px}
+ .gearPage .factual .item.equip .cellCopy small,.planRow .piText small{
+  flex:1;display:flex;align-items:center;min-width:0;line-height:1.25;color:#9baabd;font-size:12px;
+  margin:0;white-space:nowrap;
+ }
+ .gearPage .sourceName{display:block;flex:1;min-width:0;container:source / inline-size}
+ .gearPage .sourceFull{display:none}
+ .gearPage .sourceArea{white-space:nowrap;display:block}
+ @container source (width < 76px){.gearPage .sourceArea[data-len="6"]{display:none}}
+ @container source (width < 64px){.gearPage .sourceArea[data-len="5"]{display:none}}
+ @container source (width < 52px){.gearPage .sourceArea[data-len="4"]{display:none}}
+ @container source (width < 40px){.gearPage .sourceArea[data-len="3"]{display:none}}
+ @container source (width < 28px){.gearPage .sourceArea{display:none}}
+ .gearPage .factual .item.equip .cellCopy em{font-size:11px;line-height:1.1;padding:1px 4px;border-radius:3px}
+ .planRow{grid-template-columns:var(--slot-w) repeat(3,minmax(0,1fr))}
+ .planRow:not(.planHead){min-height:var(--row-h)}
+ .planHead>button{padding:0 var(--cell-padding);line-height:1.2;white-space:nowrap}
+ .planHead b{font-size:clamp(15px,2dvh,17px)}
+ .headGoal{display:inline;color:var(--mint);font-size:13px}
+ .headGoal.need{color:#ffab88}
+ .planHead small{color:#b9c4d1}
+ .planRow .piEnd{display:flex;flex-flow:row nowrap;align-items:center;gap:6px;margin-left:auto}
+ .planRow .piEnd small,.planRow .piEnd i{font-size:12px;line-height:1.2}
+ .planRow .piText em{flex:none;font-size:12px;margin:0;line-height:1.1;padding:1px 5px}
+ .planRow .piText em span{display:none}
+ .planRow .piText:has(em) small{display:none}
+ .planRow .piText small{display:block;text-align:left}
+ .planRow .activeSet:not(button),.planRow .planItem.activeSet{background-color:#ffce810a}
+ .planRow:hover .planItem:not(:hover){background-color:#ffffff05}
+ .preIntro{padding:11px 0;color:#acb8c9}
+ .preArea .subnote{margin-top:14px}
+}
+@media(min-width:901px) and (max-width:1280px){
+ .gearPage .planRow .piEnd small,.gearPage .rateChip i{display:none}
+ .gearPage .itemGrid .cellCopy,.planRow .piText{gap:6px}
+ .gearPage .planRow .piEnd{gap:3px}
+ .gearPage .gearRow .slot,.planSlot{font-size:13px}
+ .gearPage .gearRow .slot small{font-size:11px}
+}
+@media(min-width:901px) and (max-width:1130px){
+ .gearPage :is(.factual,.preArea){--slot-w:70px;--cell-padding:5px;--gear-name:13px}
+ .gearPage .planHead small,.gearPage .sampleBtn>span,.gearPage .progress .bar,.gearPage .gearRow .cellCopy .tag-raid,.gearPage .gearRow .cellCopy .tag-unknown{display:none}
+ .gearPage .factual .gearRow{grid-template-columns:var(--slot-w) minmax(0,1fr) 31px;padding-right:2px}
+ .hero .specs button{padding:0 10px}
+ .gearPage .gearRow.th>span:first-child,.planHead>span{font-size:12px}
+ .gearPage .factual .item.equip .cellCopy small .sourceName,.gearPage .planRow .piText small{display:none}
+ .prioNote,.prioLabel{font-size:12px}
+ .prioLine{gap:5px;font-size:13px}
+ .priorities{padding-inline:11px;gap:12px}
+ .planTools button{padding-inline:8px}
+ .gearPage .sampleNote{padding-right:0}
+ .planRow .piText em,.gearPage .piEnd i{font-size:11px}
+ .gearPage .planSlot{font-size:12px}
+}
+@media(min-width:901px) and (max-width:1020px){
+ :root{--sb:148px}
+ .brand{font-size:21px;gap:5px}
+ .classes button{padding-inline:6px}
+ .gearPage :is(.factual,.preArea){--gear-name:12.5px;--ico:17px;--slot-w:65px;--cell-padding:4px}
+ .gearPage .gearRow .item.equip,.gearPage .gearRow .cellCopy,.gearPage .planItem{gap:4px}
+ .gearPage .gearRow:not(.paired) .slot small{margin-left:2px;font-size:10px}
+ .gearPage .factual .item.equip .cellCopy small,.gearPage .piEnd i{display:none}
+ .prioLabel{display:none}
+ .prioNote{font-size:12px}
+ .gearPage .planRow .piEnd{gap:2px}
+ .gearPage .factual .itemGrid .item.equip,.gearPage .planRow .planItem{gap:5px}
+ .gearPage .planRow .piText,.gearPage .gearRow .item.equip .cellCopy{gap:3px}
+ .gearPage .gearRow .itemGrid .item.equip .cellCopy small{display:none}
+ .gearPage .planRow .piEnd i{display:none}
+ .gearPage .planTools{gap:6px}
+ .gearPage .planTools button svg{display:none}
+ .gearPage .planToolbar .planTools:first-child{gap:9px}
+ .headGoal{font-size:12px}
+ .planHead b{font-size:14px}
+}
+@media(min-width:901px) and (max-height:670px){
+ .brand{padding-block:8px}
+ .sideLabel{padding-block:5px}
+ .bottom{padding-block:9px;gap:7px}
+ .bottom span{padding-top:7px}
+ .classes button{padding-block:4px}
+ .gearPage .gearRow .item.equip .cellCopy small,.gearPage .planRow .piText small{font-size:12px}
+ .gearPage .rateChip{font-size:12px}
+ .gearPage .showAll,.gearPage .planTools button,.gearPage .select{font-size:12px}
+ .planHead b{font-size:15px}
+ .gearPage .hero .specs button{font-size:16px}
+ .gearPage .gearRow .item.equip strong,.gearPage .planRow .piText strong{font-size:min(14px,var(--gear-name))}
+ .gearPage .sampleNote{margin-top:5px}
+}

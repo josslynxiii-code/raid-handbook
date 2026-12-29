@@ -1,0 +1,190 @@
+/* Item and spell artwork */
+:root{--epic:#cd94fc;--rare:#7dbbff;--uncommon:#72db8e;--legendary:#ffac60}
+.epic{--q:var(--epic)}.rare{--q:var(--rare)}.uncommon{--q:var(--uncommon)}.legendary{--q:var(--legendary)}
+.gameIcon{position:relative;display:inline-block;width:38px;height:38px;flex:none;border-radius:6px;background-image:url(images/atlas.webp);background-size:var(--atlas);background-position:var(--xpos) var(--ypos);background-repeat:no-repeat;box-shadow:0 0 0 1px var(--q,#555e69),0 2px 5px #0009;vertical-align:middle}
+img.gameIcon,.gameIcon.noIcon{background:none}.gameIcon.noIcon{display:grid;place-items:center}
+.gameIcon.big{width:51px;height:51px;border-radius:7px}
+.gearRow{grid-template-columns:6.7% 1fr 44px;padding-left:17px;min-height:79px}
+.gearRow.th{min-height:42px}.slot{font-size:13px;color:#b0bbc9;white-space:normal;text-align:left}
+.slot small{font-size:10px;white-space:normal}
+.gearRow .itemGrid{gap:4px}
+.item.equip,.gearSection .item.equip{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-width:0;padding:12px 10px}
+.item.equip:hover{background:#c0d4ff0a}
+.cellCopy{flex:1;min-width:0;display:block}
+.cellTitle{width:100%;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.item.equip strong,.options strong{color:var(--q,#d8dde6);font-weight:550;font-size:14px}
+.item.equip strong{display:block;line-height:1.5}
+.item.equip small{font-size:12px;color:#9da9bb;line-height:1.5;margin-top:3px}
+.cellCopy em{margin:0 4px 0 0}
+.item.equip .meter{width:100%}.item.equip .meter b{width:auto}
+.item.equip strong em{margin-left:5px;white-space:nowrap}
+.rateChip{font-size:12px;font-weight:600;color:var(--mint);display:inline-flex;justify-content:flex-end;min-width:24px;flex:none;white-space:nowrap}
+.rateChip.na{color:#626f82;font-weight:400}
+.obtained .item.target .gameIcon{box-shadow:0 0 0 2px var(--mint)}
+.gearSection .toolbar{margin:17px 0 14px}
+.rateKey{display:flex;align-items:center;gap:7px;color:#a8b4c5;font-size:12px;margin:0 0 12px}
+.rateKey span{color:#8f9aad;margin-left:7px}.dot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.rateKey:hover{color:var(--gold)}
+#tip{position:fixed;z-index:99;pointer-events:none;width:min(328px,calc(100vw - 18px));border-radius:9px;background:#0c101afc;padding:16px;box-shadow:0 12px 40px #000a;border:1px solid #686580;max-height:calc(100dvh - 24px);overflow:auto}
+#tip[hidden]{display:none}
+#tip .gameIcon{width:42px;height:42px}
+#tip .itemHead h2{font-size:16px}
+#tip .tagsLine,#tip .itemSource,#tip .effect,#tip .statLines{font-size:13px}
+#tip .statLines{grid-template-columns:1fr;gap:2px}
+#tip .tagsLine,#tip .statLines,#tip .effect{margin-top:8px}
+#tip .itemSource{margin-top:12px}
+.itemHead{display:flex;align-items:center;gap:15px}
+.itemHead h2{font-size:19px;color:var(--q,#ede3ce);font-weight:600;line-height:1.5}
+.itemHead .ilvl{font-size:13px;color:#dbc99b;margin-top:3px;line-height:1.5}
+.tagsLine{margin:14px 0 0;color:#b1bed1;font-size:13px}
+.statLines{display:flex;gap:6px 17px;flex-wrap:wrap;margin-top:14px;line-height:1.65;color:#e2e7ef}
+.green,.effect,.footRate b,.setBox small.green{color:#83de9b}
+.effect{font-size:14px;line-height:1.7;margin-top:12px}
+.setBox{border-left:2px solid #8d6f48;margin-top:14px;padding-left:13px;display:grid;gap:5px}
+.setBox b{color:var(--gold)}.setBox small{font-size:13px;color:#a4afbf}
+.weaponLine,.rates{display:flex;gap:14px;margin-top:16px}
+.weaponLine>div{display:grid;gap:4px;flex:1}
+.weaponLine span,.footRate,.unlock{font-size:12px;color:var(--muted)}
+.weaponLine b{font-size:16px;color:#e7dfc9;font-weight:500}
+.footRate{padding-top:12px;margin-top:12px;border-top:1px solid var(--stroke)}
+.footRate b{font-size:14px}.footRate small{margin-top:5px}
+.itemSource{border-top:1px solid var(--stroke);margin-top:16px;padding-top:11px;display:grid;gap:5px}
+.itemSource>div{display:grid;grid-template-columns:46px 1fr}
+.itemSource span{color:var(--muted)}.itemSource b{font-weight:480}
+.origin,.sampleTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px;font-size:12px;color:var(--muted)}
+.sampleTitle{margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--stroke)}
+.rates{gap:10px}
+.rates>div,.compare.wide .compareGrid>div{flex:1;padding:12px 14px;border:1px solid var(--stroke);border-radius:9px;background:#10151d}
+.rates>div>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rates a{font-size:12px;color:#c5cedc}.rates strong{color:var(--mint)}
+.rates .bar{width:100%;margin:9px 0;display:block}.rates small{font-size:11px}
+.dialogBody .actions{margin:17px 0;gap:7px}
+h3 .muted{font-size:12px;font-weight:400;float:right;color:var(--muted)}
+.options button{padding:10px 12px;gap:13px}
+.options button .gameIcon,.hit .gameIcon{width:32px;height:32px}
+.options button em{margin-left:6px}
+.options .rateChip{font-size:13px;margin-left:auto}
+dialog.wide{width:min(855px,95vw)}
+.wide .compareGrid{display:flex;gap:12px}
+.caption{color:var(--muted);font-size:12px;margin-bottom:14px}
+.compareGrid .itemSource{font-size:13px}
+.compareGrid .itemHead h2{font-size:18px}
+dialog.wide .compareGrid .itemHead h2{font-size:16px}
+dialog.wide .compareGrid .gameIcon{width:38px;height:38px}
+.pick{padding-left:4px}
+.group .gameIcon{width:36px;height:36px}
+.gearList .gearRow{grid-template-columns:7.5% 1fr 28px}
+.gearList .equip strong{font-size:14px}
+@media(min-width:1100px){.gearRow .cellTitle .rateChip{min-width:30px}}
+@media(max-width:1210px){.item.equip,.gearSection .item.equip{gap:9px;padding:10px 7px}.equip .gameIcon{width:34px;height:34px}.item.equip strong,.gearList .equip strong{font-size:13px}.item.equip small{font-size:11.5px}.gearRow{padding-left:13px;grid-template-columns:6.5% 1fr 38px}.rateChip{font-size:11px}}
+@media(max-width:1030px){.item.equip,.gearSection .item.equip{gap:8px;padding:10px 5px}.equip .gameIcon{width:31px;height:31px}.item.equip strong,.gearList .equip strong{font-size:13px}.gearRow .itemGrid{gap:1px}.gearRow{padding-left:10px;grid-template-columns:7% 1fr 34px}.rateChip{min-width:18px}.slot{font-size:12px}}
+@media(min-width:581px) and (max-width:720px){.gearRow{padding-left:8px;grid-template-columns:44px 1fr 34px}.itemGrid .cellTitle{display:block}.itemGrid .rateChip{font-size:11px}.item.equip small{font-size:11px}.equip .gameIcon{width:29px;height:29px}.item.equip,.gearSection .item.equip{gap:6px}.th .itemGrid span{font-size:11px}}
+@media(max-width:650px){.wide .compareGrid{flex-direction:column}.wide .compareGrid>div{padding:12px}}
+@media(max-width:580px){
+ .gearRow,.gearList .gearRow{grid-template-columns:1fr 35px;padding:11px 12px 3px;gap:6px}
+ .slot{font-size:13px;color:#bac4d3;min-height:24px;justify-content:flex-start;padding:0 0 0 2px}
+ .slot small{display:inline;margin-left:9px}
+ .item.equip,.gearSection .item.equip{padding:9px 3px;gap:12px}
+ .equip .gameIcon{width:34px;height:34px}
+ .cellTitle{font-weight:500}.rateChip{font-size:12px}
+ .item.equip small{font-size:11.5px;max-width:100%;text-align:left;margin-top:1px}
+ .equip .meter{max-width:none;margin:5px 0 0}
+ .item.equip strong,.gearList .equip strong{font-size:13.5px}
+ .gearSection .toolbar{margin:12px 0 9px}.rateKey{font-size:11px;gap:5px}
+ .rateKey span{margin-left:2px}.gearRow .itemGrid{gap:0}
+ .rates>div{padding:10px}.rates a{font-size:11px}.rates a svg{display:none}
+ .rates small{font-size:10px}.rates strong{font-size:12px}
+ .setBox small{font-size:12px}.statLines{font-size:13px;gap:5px 13px}
+ .itemHead h2{font-size:17px}
+ .dialogBody .actions{gap:6px}.dialogBody .actions button{font-size:12px;gap:4px}
+ .options button .rateChip{font-size:12px}
+ .gameIcon.big{width:44px;height:44px}
+ .options small{font-size:12px}
+}
+
+
+/* Three talent trees */
+.treeControls,.pointTools,.pointTools>div,.treeHead,.treeLegend,.treeLegend>span,.confirm{display:flex;align-items:center;gap:10px}
+.treeControls,.pointTools,.treeHead{justify-content:space-between}
+.treeControls{margin:18px 0 12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.treeControls b,.treeHead b{color:var(--gold)}
+.treeControls .quiet{font-size:13px;padding:6px 10px;min-height:32px}
+.treeControls .highlighted,.mobileTrees .highlighted{color:var(--gold);background:#372d22;border-color:#846b48}
+.forest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.talTree{position:relative;isolation:isolate;min-width:0;padding:0 12px 12px;background-color:#161b26;border:1px solid #3e3f46;border-radius:12px;overflow:hidden;--glow:#b07543;--sz:clamp(35px,3.4vw,49px);--row:calc(var(--sz) + 23px)}
+.talTree:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 35% 80%,transparent,#080c12 95%),linear-gradient(155deg,var(--glow),#141820 56%,var(--glow));opacity:.29;z-index:-2}
+.talTree:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#080c1240,transparent 77%);z-index:-1}
+.tree1{--glow:#9e4644}.tree2{--glow:#456eb0}
+.treeHead{min-height:49px;border-bottom:1px solid #ffffff16;padding:0 6px;margin-bottom:6px}
+.treeHead h3{color:#eddfc6;font-size:16px;display:flex;align-items:center;gap:10px}
+.treeHead h3:before{content:"";display:block;transform:rotate(45deg);width:7px;height:7px;border:1px solid var(--gold);background:var(--glow)}
+.treeHead b{font-size:15px}
+.branch{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,var(--row));align-items:center;justify-items:center;max-width:340px;margin:auto}
+.talNode{display:block;position:relative;z-index:1;border-radius:6px;align-self:center;width:var(--sz);height:var(--sz);background:#0a0d12;border:1px solid transparent}
+.talNode .gameIcon{position:absolute;inset:0;box-shadow:0 0 0 2px var(--edge),0 0 0 4px #090c10,0 3px 8px #0008;width:100%;height:100%;border-radius:5px;transition:filter .12s}
+.talNode.full{--edge:#e8bd62;--num:#ffdf8a}
+.talNode.part{--edge:#6cce8f;--num:#93ef9d}
+.talNode.inactive{--edge:#525967;--num:#b4becb}
+.talNode.inactive .gameIcon{filter:grayscale(1) brightness(.58)}
+.talNode:hover .gameIcon,.talNode:focus-visible .gameIcon{filter:brightness(1.16);box-shadow:0 0 0 2px #ffdb8d,0 0 13px #e5b660ac}
+.talNode b,.talNode .added,.talNode .removed{position:absolute;padding:1px 4px;border-radius:4px;background:#0a0c10f7;font-size:11px;font-weight:600;line-height:1.15;color:var(--num);border:1px solid #675e4d;bottom:-7px;right:-7px;pointer-events:none}
+.talNode.inactive b{border-color:#383f4b}
+.talNode .added,.talNode .removed{bottom:auto;top:-8px;left:-8px;right:auto;border-color:#36745e;color:#b6ffe4;background:#1a513e}
+.talNode .removed{border-color:#a35544;color:#ffd7bd;background:#6f3629}
+.wire{position:absolute;pointer-events:none;--dir:#5d6471;filter:drop-shadow(0 1px 2px #13161e);z-index:0}
+.wire.lit{--dir:#d5ad62}
+.wire:before,.wire:after{position:absolute;content:"";display:block}
+.wire:before{background:var(--dir)}
+.wire.vert:before{width:4px;height:calc(100% - var(--sz) / 2 - 9px);left:-2px;top:0}
+.wire.vert:after{border:7px solid transparent;border-top:8px solid var(--dir);left:-7px;bottom:calc(var(--sz)/2 - 4px)}
+.wire.side:before{height:4px;width:calc(100% - var(--sz) / 2 - 9px);left:0;top:-2px}
+.wire.side:after{border:7px solid transparent;border-left:8px solid var(--dir);right:calc(var(--sz)/2 - 4px);top:-7px}
+.treeLegend{font-size:12px;color:var(--muted);gap:15px;margin:14px 0 17px;flex-wrap:wrap}
+.treeLegend span{gap:6px}
+.treeLegend i{height:10px;width:10px;border:2px solid #e8bd62;border-radius:3px}
+.treeLegend span:nth-child(2) i{border-color:#6cce8f}
+.treeLegend span:nth-child(3) i{border-color:#656d7c}
+.treeLegend small{margin-left:auto}
+.skillBody p{color:#e0e5ed;line-height:1.8;margin:18px 0 10px}
+.skillBody p span{font-size:12px;display:inline-flex;vertical-align:middle;color:var(--gold);margin-right:8px}
+.skillBody h2{color:var(--gold)}
+.pointTools{padding:14px;border-radius:9px;border:1px solid var(--stroke);background:#10141c;margin-top:15px}
+.pointTools>div{gap:14px}.pointTools>span{font-size:14px;color:#e5c487}
+.pointTools button{height:34px;width:35px;font-size:17px}
+button:disabled{opacity:.43;cursor:not-allowed}
+.confirm{margin-top:18px;justify-content:flex-end}
+.skillRow{display:flex;justify-content:flex-start;gap:12px;width:100%;padding:11px 0;border-top:1px solid var(--line)}
+.skillRow b{font-size:13px;color:var(--gold);margin-left:auto}
+.skillRow .gameIcon{width:29px;height:29px}
+.mobileTrees{display:none}
+@media(max-width:1140px){.forest{gap:10px}.talTree{padding:0 8px 12px;--sz:clamp(32px,3.5vw,40px);--row:calc(var(--sz) + 23px)}.treeLegend small{margin-left:0}.talNode b{font-size:10px;right:-6px;bottom:-6px}}
+@media(max-width:900px){.talTree{--sz:clamp(32px,4.55vw,42px);padding:0 7px 13px}.treeControls{gap:9px}.treeControls .right{gap:8px}}
+@media(max-width:680px){
+ .forest{grid-template-columns:1fr}
+ .mobileTrees{display:flex;gap:6px;margin-bottom:9px}
+ .mobileTrees button{flex:1;border:1px solid var(--stroke);padding:8px 3px;border-radius:7px;background:#1b2029;font-size:13px}
+ .mobileTrees button.highlighted{color:var(--gold);background:#332c22;border-color:#8d6f48}
+ .talTree{display:none;--sz:clamp(40px,12vw,52px);--row:calc(var(--sz) + 24px);padding:0 15px 15px}
+ .talTree.treeCurrent{display:block}.treeHead{min-height:44px}
+ .treeControls .quiet{font-size:12px;gap:6px;padding:4px 8px}
+ .treeControls .left,.treeControls .right{gap:7px}
+ .treeLegend{gap:9px}
+ .treeLegend small{width:100%}
+ .talNode b{font-size:12px}
+ .treeControls .right{margin-left:auto}
+ .choices button small{font-size:10px}
+}
+
+.talentTop{padding:13px 15px}
+.talentTop .choices button{padding:10px 14px}
+.talentTop p{margin:8px 0 0;font-size:12px}
+@media(min-width:840px){
+ .choices button{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+ .choices b{font-size:18px;letter-spacing:.02em}
+ .choices small{grid-column:1/-1}
+}
+@media(max-width:580px){
+ .talentTop{padding:11px}
+ .talentTop .choices button{padding:7px}
+ .talentTop .choices small{line-height:1.4}
+}

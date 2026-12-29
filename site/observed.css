@@ -1,0 +1,41 @@
+
+.factual .toolbar{margin-bottom:8px}
+.sampleBtn,.showAll,.sampleNote,.acquire{display:flex;align-items:center;gap:9px;font-size:13px;color:#b3bfce}
+.sampleBtn b{font-weight:550;color:#e1e7ef;font-size:14px}
+.sampleBtn>span{font-size:12px;margin-left:4px}
+.sampleBtn:hover,.sampleBtn:hover b,.showAll:hover,.inlineBtn{color:var(--gold)}
+.showAll{white-space:nowrap;min-height:32px}
+.sampleNote{justify-content:space-between;margin-bottom:15px;line-height:1.65;color:#a4b1c2;font-size:12px}
+.sampleNote a{white-space:nowrap;flex-shrink:0}
+.factual .slot small{display:block;margin-top:4px;line-height:1.5;color:#91a2bb}
+.factual .slot{line-height:1.4}
+.factual .gearRow .itemGrid{column-gap:9px;row-gap:0}
+.factual .item.equip{text-align:left}
+.factual .item.equip .cellCopy small{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.factual .item.equip .cellCopy em{font-size:10px;border-radius:4px;background:#5ecbae21;color:var(--mint);padding:1px 4px;vertical-align:1px;white-space:nowrap}
+.factual .item.equip .cellCopy em.tag-raid{color:#dfbd8c;background:#e9b9621a}
+.factual .item.equip .cellCopy em.tag-unknown{color:#b2bad1;background:#52597e38}
+.collected .gameIcon{box-shadow:0 0 0 2px var(--mint)}
+.noData{display:flex;align-items:center;gap:8px;grid-column:1/-1;padding:10px;color:var(--muted);font-size:13px;line-height:1.6;flex-wrap:wrap}
+.fold{display:inline-flex;align-items:center;justify-content:center;border:1px solid #343d4d;background:#1d2330;border-radius:6px;color:#b1becf;font-size:12px;min-height:27px;min-width:30px}
+.fold:hover{color:var(--gold);border-color:#88704b}.openRow .fold{transform:rotate(180deg)}
+.acquire{margin-top:10px;align-items:baseline;font-size:12px;line-height:1.6}
+.acquire b{white-space:nowrap;color:var(--gold);font-weight:550}
+.gearRow .rateChip{font-variant-numeric:tabular-nums}
+.factual .th .itemGrid span:nth-child(n+2){color:#929fb2}
+@media(min-width:581px){.openRow .item:nth-child(n+4){border-top:1px solid #ffffff0b;border-radius:0}}
+@media(max-width:1020px){.factual .gearRow .itemGrid{column-gap:3px}.factual .th .itemGrid span{padding-left:5px}.factual .gearRow .item.equip{padding-inline:6px}}
+@media(max-width:720px){.sampleBtn span{display:none}.sampleBtn b{font-size:13px}.sampleBtn,.showAll{font-size:12px;gap:6px}.sampleNote,.sampleNote a{font-size:11.5px}}
+@media(max-width:580px){
+.factual .slot small{display:inline;margin-left:10px}
+.factual .gearRow .item.equip{padding-inline:2px}
+.factual .gearRow .item.equip strong{font-size:14px}
+.factual .gearRow .item.equip .cellTitle{gap:10px}
+.factual .toolbar .select{max-width:114px}.factual .toolbar .right{gap:10px}
+.sampleNote{margin-bottom:10px;align-items:flex-start}
+.factual .fold{min-height:25px}
+.factual .noData{padding:8px 3px 14px;font-size:12px}
+}
+@media(max-width:394px){.factual .toolbar .select{max-width:94px}.factual .toolbar .select>svg:first-child,.sampleBtn .dot{display:none}.factual .toolbar .right{gap:7px}.factual .toolbar{gap:5px}.showAll{gap:4px}}
+
+.rateChip i{font-weight:400;font-size:10px;align-self:center;margin-right:3px;font-style:normal}.tabs button{white-space:nowrap}

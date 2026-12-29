@@ -1,0 +1,348 @@
+/* Use the same heights as the handbook's 17-slot desktop table. */
+.gameIcon.plate{background-image:url(images/field-gear.webp);background-size:2000% 2000%}
+.tabs{gap:clamp(12px,1.95vw,33px)}
+.fieldSection .toolbar .right,.fieldModes,.fieldSection .linkBtn,.bgRule{display:flex;align-items:center;gap:12px}
+.fieldSection .toolbar .right{margin-left:auto}
+.fieldSection .linkBtn{font-size:13px;gap:5px;white-space:nowrap}
+.fieldModes{gap:2px;background:#071923;border-radius:7px;padding:2px;border:1px solid #314753}
+.fieldModes button{color:#c1d4d8;line-height:1;white-space:nowrap;min-height:22px;height:clamp(22px,var(--tools-h,40px) - 14px,32px);padding:0 13px;font-size:14px;border-radius:4px}
+.fieldModes button.marked{color:var(--linen);background:#334c54;box-shadow:inset 0 0 0 1px #b5a1725e}
+.fieldModes button:not(.marked):hover{color:var(--gold);background:#1c3644}
+.bgRule .prioLine{color:#d5dfdf}
+.fieldSection .table{order:-1;border-radius:10px;overflow:hidden}
+.etch,.enchLine,.playerRow{display:grid;box-sizing:border-box;width:100%;align-items:stretch;text-align:left}
+.enchLine,.playerRow{grid-template-columns:clamp(100px,9vw,128px) 9% 1fr 1fr 50px;min-height:var(--row-h);border-bottom:1px solid #243b47;color:#d3dfe0;font-size:14px}
+.enchLine:last-child,.playerRow:last-child{border-bottom:none}
+.enchLine:nth-child(odd),.playerRow:nth-child(odd){background-color:#6ebac105}
+.playerRow{grid-template-columns:clamp(96px,8.6vw,130px) repeat(var(--people),minmax(0,1fr))}
+.enchLine>*,.playerRow>*{min-width:0;display:flex;align-items:center;gap:8px;padding:0 var(--cell-padding,12px);line-height:1.15}
+.enchLine>*:first-child,.playerRow>span:first-child{color:#d7e0db;background:#527e8615;white-space:nowrap}
+.enchLine.eth,.playerRow.phead{height:var(--head-h);min-height:var(--head-h);color:#d6dfdf;background:linear-gradient(100deg,#193746,#162f40);font-size:13px}
+button.enchLine:hover,button.enchLine:focus-visible,.playerRow:not(.phead):hover{background:#1b3944;box-shadow:inset 3px 0 var(--gold)}
+button.enchLine:hover>span:first-child,.playerRow:not(.phead):hover>span:first-child{color:var(--gold)}
+.enchLine.absent small{grid-column:2/-1;color:#839da9}
+.enchLine small,.playerRow small{font-size:12px;color:#abc0c8;white-space:nowrap}
+.enchLine i{justify-content:flex-end;font-size:12px;font-style:normal;color:#9fbdc7;padding-left:0;gap:2px}
+.enchCell{border-left:1px solid #ffffff0d;white-space:nowrap}
+.enchCell>span{font-size:13px;color:#afc3cb;overflow:hidden;text-overflow:ellipsis}
+.enchCell strong,.playerRow strong{font-size:var(--gear-name,14px);font-weight:400}
+.enchCell strong{color:#f5d99e}
+.enchCell:nth-child(4) strong{color:#d9e4e5}
+.enchCell b,.playerRow small{margin-left:auto;color:var(--mint);font-size:13px;font-weight:400}
+.enchLine.absent>span:first-child{color:#92aab3}
+.enchCell em,.enchChoice em{color:#f0c489;font-size:11px;font-style:normal}
+.plate,.playerRow .gameIcon{flex:none}
+.playerRow .equip{border-left:1px solid #ffffff0d;min-width:0;text-align:left}
+.playerRow .equip strong,.phead strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playerEmpty{font-size:13px;color:var(--dim)}
+.playerRow.phead button b{color:var(--gold)}
+.playerRow.phead button svg{flex:none}
+.playerRow.phead button:hover{color:var(--gold);background:#294956}
+.enchSummary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-top:1px solid #344b55;margin-top:9px;font-size:13px;color:#b4c8cd}
+.enchSummary strong{font-weight:500;color:var(--gold)}
+.enchSummary b,.bgEvidence b,.enchChoice b{margin-left:auto;color:var(--mint)}
+.enchSummary small{color:var(--muted);width:100%}
+#tip .enchSummary{font-size:12px;padding:7px 0 0}
+.enchHeadline{color:var(--gold);margin-bottom:15px}
+.enchChoice{display:flex;align-items:center;position:relative;gap:14px;padding:12px;background:#0b1d29;margin-bottom:9px;border:1px solid #304858;border-radius:7px;overflow:hidden}
+.enchChoice>span{color:#adbec5}
+.enchChoice i{position:absolute;bottom:0;left:0;height:2px;background:#79cdb4}
+.enchChoice>div:last-of-type{text-align:right;margin-left:auto}
+.enchChoice h3{font-size:18px;color:var(--linen);margin:0 0 4px}
+.enchChoice strong{font-size:14px;color:#abead0}
+.enchChoice p,.enchChoice small{display:block;font-size:13px;color:#b7c8d0;margin:3px 0 0}
+.enchChoice small{font-size:12px;color:#9ab1bd}
+.enchantDialog .refs{display:flex;gap:20px;margin-top:14px;font-size:13px}
+.fieldTrees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fieldTrees section{background:#0a1c28;border-radius:9px;padding:13px}
+.fieldTrees h3{color:#f4d695;font-size:18px;margin:0 0 10px}
+.fieldTrees section>div{display:flex;align-items:center;gap:7px;padding:5px 0;font-size:14px}
+.fieldTrees section b{margin-left:auto;color:var(--mint)}
+.fieldTrees .gameIcon{width:24px;height:24px}
+@media(min-width:901px){
+ .bgSection .select:has([data-set=bgBuild]),.bgSection .select:has([data-set=bgPlayer]){width:clamp(234px,21vw,300px);max-width:none}
+ .bgSection .select:has([data-set=bgFaction]){width:85px}
+ .bgSection select{padding-left:10px}
+ .gearPage .bgItem strong{max-width:100%;min-width:0}
+ .gearPage .bgItem .cellCopy{container:fitbg / inline-size}
+}
+@media(min-width:901px) and (max-width:1199px){
+ .tabs{gap:14px}.tabs button{font-size:16px;gap:5px}
+ .tabs svg{width:14px}.tabbar .progress{font-size:12px}
+ .enchLine{grid-template-columns:99px 72px 1fr 1fr 37px}
+ .enchLine>*,.playerRow>*{gap:5px}
+ .fieldSection .toolbar .right{gap:7px}
+ .fieldModes button{padding-inline:9px;font-size:13px}
+ .playerRow .equip small{display:none}
+}
+@media(max-width:900px){
+ .tabs{width:100%;justify-content:space-between;gap:8px}
+ .tabbar .progress{display:none}
+ .fieldSection .toolbar,.fieldSection .toolbar .right{flex-wrap:wrap;gap:8px;height:auto;margin:8px 0}
+ .fieldSection .toolbar .right{justify-content:space-between}
+ .fieldSection .sampleNote{margin-top:12px;flex-wrap:wrap}
+ .enchLine{grid-template-columns:88px 58px 1fr 1fr 34px;min-height:46px}
+ .enchLine.eth{min-height:36px}
+ .enchLine>*{padding:5px;gap:4px}
+ .enchCell{flex-wrap:wrap}
+ .enchCell>span{width:100%;order:3;font-size:12px}
+ .playerRow{grid-template-columns:88px repeat(var(--people),minmax(0,1fr));min-height:43px}
+ .playerRow>*{padding:4px 6px;gap:6px}
+ .playerRow .gameIcon{width:24px;height:24px}
+ .playerRow small{display:none}
+ .bgRule .prioLine{display:block}
+ .bgRule .prioLabel{display:none}
+ .bgSection .bgItem .cellTitle{display:contents}
+ .bgItem .cellCopy{width:100%;display:flex;align-items:center;justify-content:space-between}
+ .bgItem .rateChip{margin-left:auto}
+ .bgSection .toolbar .left .select{max-width:100%;flex:1;min-width:0}
+ .bgSection .toolbar .left select{max-width:100%;width:100%;text-overflow:ellipsis}
+ .bgSection select{padding-left:9px}
+}
+@media(max-width:720px){
+ .tabs svg{display:none}.tabs button{font-size:14px}
+ .fieldSection .toolbar{display:block}.fieldModes button{flex:1;min-height:33px}
+ .fieldSection .toolbar .right{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+ .fieldSection .toolbar .right .linkBtn{white-space:nowrap}
+ .fieldSection .select:has([data-set=bgFaction]){width:74px}
+ .fieldSection .toolbar select{font-size:13px}
+ .playerRow{grid-template-columns:78px minmax(0,1fr)}
+ .playerRow>*:nth-child(n+3){display:none}
+ .playerRow>* small{display:block}
+ .playerRow.phead{min-height:40px}
+ .fieldTrees{grid-template-columns:1fr}
+ .bgRule .prioNote{display:none}
+}
+@media(max-width:570px){
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
+ .tabbar{height:76px}.tabs button{justify-content:center;font-size:15px}
+ .enchLine{grid-template-columns:75px minmax(0,1fr) 27px;min-height:56px;font-size:13px}
+ .enchLine.eth{grid-template-columns:75px minmax(0,1fr) 27px;min-height:31px}
+ .enchLine>*:nth-child(4),.enchLine.eth>*:nth-child(2){display:none}
+ button.enchLine>span:first-child{grid-area:1/1;align-items:flex-end}
+ .enchLine:not(.absent)>small{grid-area:2/1;font-size:11px;align-items:flex-start}
+ .enchLine .enchCell:nth-child(3){grid-area:1/2/3/3;gap:0 4px}
+ .enchLine i{grid-area:1/3/3/4}
+ .enchLine i svg{width:12px}
+ .enchLine.eth>span:nth-child(3):after{content:" · 点开查看次选"}
+ .enchCell>span{white-space:normal}
+ .fieldSection .toolbar .right{gap:6px}
+ .fieldSection .linkBtn{font-size:12px;gap:3px}
+ .fieldSection .linkBtn svg{display:none}
+ .fieldSection .toolbar .right .select{max-width:100%;min-width:0}
+ .fieldSection .toolbar .right select{width:100%;text-overflow:ellipsis}
+ .bgSection .sampleNote{justify-content:flex-start}
+ .bgSection .bgItem{min-height:50px}
+}
+
+/* Keep links clear of the floating Site controls at the end of the page. */
+main > footer{justify-content:flex-start;gap:16px;flex-wrap:wrap}
+main > footer button{display:inline-flex;align-items:center;gap:5px;padding:5px 0}
+main > footer button:hover{color:var(--gold)}
+@media(min-width:761px){main > footer{padding-inline-end:168px}}
+@media(max-width:760px){main > footer{gap:4px 16px;padding-bottom:64px}}
+
+/* The two handbooks share one section bar and separate their data sources. */
+.main header{justify-content:flex-start;gap:clamp(16px,2.3vw,42px)}
+.main header .tools{margin-left:auto}
+.gameModes{display:flex;align-self:center;gap:3px;flex:none;background:#06151e;border:1px solid #38505b;padding:3px;border-radius:9px}
+.gameModes button{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:7px;padding:0 clamp(11px,1.3vw,21px);height:clamp(25px,var(--nav-h,56px) - 18px,38px);color:#acbfc7;border-radius:6px;font:17px var(--title-face)}
+.gameModes b{font:600 15px Georgia,serif;letter-spacing:.015em}
+.gameModes button:not(.current):hover{color:#f1e2c5;background:#1b3541}
+.gameModes .current{color:#ffdfa6;background:linear-gradient(#334651,#293a43);box-shadow:inset 0 0 0 1px #f3cc8182,0 1px 4px #0004}
+.gameModes .pvp.current{background:linear-gradient(#643a36,#452828);box-shadow:inset 0 0 0 1px #efad8775,0 1px 4px #0004;color:#ffd7b0}
+.main .tabbar{gap:clamp(16px,2.3vw,40px);justify-content:flex-start}
+.main .tabs{display:flex;flex:none;width:auto;gap:clamp(24px,3.1vw,54px)}
+.main .tabs button{padding-inline:2px}
+.main .tabs button[data-val="enchant"] svg{color:#8edfc9}
+.tabbar .progress{white-space:nowrap}
+.pvp .hero .badge.pvpLabel{color:#ffc5ad;border-color:#e9826260;background:#492523f0}
+.pvp .bgRule{background:linear-gradient(95deg,#271f25,#0c202a 56%)}
+.pvp .bgRule .prioLabel{color:#f6b79a}
+.pvp .bgRule:hover{background:#25333b}
+.bgSection .toolbar .left>span{font-size:13px;color:#a6bfc6}
+.fieldTalent .toolbar,.fieldTalent .treeControls{margin:10px 0}
+.fieldTalent .toolbar,.fieldTalent .toolbar .left,.fieldTalent .toolbar .right{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
+.fieldTalent .toolbar .linkBtn{display:inline-flex;align-items:center;gap:6px}
+.combatSummary{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:10px 15px;background:#122937;border:1px solid #304752;border-radius:8px;color:#bbccd2;font-size:14px}
+.combatSummary strong{color:var(--linen);font:19px var(--title-face)}
+.combatSummary b{color:var(--mint);font-size:16px;font-weight:500}
+.combatSummary :is(a,button){margin-left:auto;color:var(--gold);display:inline-flex;align-items:center;gap:5px}
+@media(min-width:901px){
+ .fieldTalent .talTree{--sz:clamp(25px,5.2dvh - 4px,47px);--row:clamp(38px,8dvh - 9px,72px)}
+ .fieldTalent .treeHead{min-height:clamp(30px,5.3dvh,46px)}
+ .gearPage .fieldSection .toolbar .quiet{min-height:0;padding-block:0;height:clamp(24px,var(--tools-h) - 9px,34px)}
+ .main header .tools .search span{white-space:nowrap}
+ .fieldTalent .toolbar{margin:0;min-height:var(--tools-h)}
+ .fieldTalent .toolbar :is(.quiet,.select){height:clamp(27px,4.1dvh,36px);min-height:0;padding-block:0}
+ .fieldTalent .toolbar select{padding-block:2px}
+ .fieldTalent .treeControls{margin:7px 0}
+ .fieldTalent .combatSummary{padding-block:clamp(4px,1dvh - 2px,9px)}
+ .fieldTalent .treeControls .quiet{min-height:26px;padding-block:4px}
+ .fieldTalent .treeLegend{margin-top:8px}
+}
+@media(min-width:901px) and (max-width:1199px){
+ .gameModes button{padding-inline:10px;gap:5px;font-size:16px}
+ .main .tools{gap:10px}
+ .main .tools .search{width:170px;gap:5px}
+ .main.pvp .tools .search{width:213px}
+}
+@media(min-width:901px) and (max-width:1000px){
+ .main .tools .search{width:149px}
+}
+@media(max-width:900px){
+ .gameModes button{height:32px;font-size:15px;gap:5px;padding-inline:9px}
+ .main .tabbar{height:48px;gap:8px}
+ .main .tabs{gap:clamp(12px,3vw,24px)}
+ .main header{gap:12px}
+ .bgSection .toolbar .left>span{display:none}
+ .fieldTalent .toolbar .left,.fieldTalent .toolbar .right{flex:auto;justify-content:space-between}
+ .combatSummary{gap:8px 14px}
+}
+@media(max-width:720px){
+ .gameModes button span,.gameModes svg{display:none}
+ .gameModes button{height:29px;padding-inline:10px}
+ .gameModes b{font-size:14px}
+ .main .tabs button{font-size:15px}
+ .fieldSection.bgSection .toolbar{display:flex;align-items:center;flex-wrap:nowrap;gap:8px}
+ .fieldSection.bgSection .toolbar .left{flex:1;min-width:0}
+ .fieldSection.bgSection .toolbar .right{margin:0;display:flex;flex-shrink:0}
+ .fieldSection.bgSection .toolbar .left .select{min-width:0;width:100%;max-width:100%}
+ .fieldSection.bgSection .toolbar .right .quiet{white-space:nowrap;padding:7px 10px}
+ .fieldTalent .toolbar .left .select{min-width:0;flex:1;max-width:100%}
+ .fieldTalent .toolbar .left select{min-width:0;width:100%;text-overflow:ellipsis}
+}
+@media(max-width:560px){
+ .main .miniBrand{display:none}
+ .main header{gap:10px;padding-inline:12px}
+ .gameModes{padding:2px;gap:1px}
+ .main .tabs{gap:11px}
+ .main .tabs button{padding-inline:0;font-size:14px}
+ .main .tools .search{padding:2px}
+ .fieldTalent .toolbar .left{gap:7px}
+ .fieldTalent .toolbar .linkBtn{font-size:12px}
+ .fieldTalent .toolbar .linkBtn svg{display:none}
+ .combatSummary{font-size:13px;gap:7px 14px}
+ .combatSummary span{order:3;flex-basis:100%}
+}
+@media(max-width:390px){
+ .gameModes button{padding-inline:6px}
+ .main header{gap:7px;padding:0 9px}
+ .main .tabs{gap:9px}
+}
+@media(max-width:355px){
+ .main .tabs{gap:6px}
+ .main header{gap:6px;padding-inline:6px}
+ .gameModes b{font-size:13px}
+}
+
+/* Only gear has a range selector. Keep it above the first equipment column. */
+.tools .listShortcut{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#d3e0df;font-size:14px;min-height:32px}
+.listShortcut b{font-weight:500;color:var(--mint);font-variant-numeric:tabular-nums}
+.listShortcut .bar{width:65px}
+.tools .listShortcut:is(.active,:hover){color:var(--gold)}
+.main .tabs{min-width:0}
+.main .tabs button{white-space:nowrap}
+.main .tabs [data-val=wcl]{font-family:var(--body-face);font-weight:500}
+.main .tabs button.active svg,.main .gameModes .current svg{color:inherit}
+.main.pvp .tabs .active{color:#ffc39f}
+.main.pvp .tabs .active:after{background:#e19b7c}
+.main .fieldModes{width:fit-content;margin:10px 0 0}
+.main .fieldModes button{padding-inline:16px;min-width:62px}
+.main .fieldModes button.marked{background:#334750;color:#ffe0a3;box-shadow:inset 0 0 0 1px #bfa36691}
+main>.tabbar:first-child{margin-bottom:16px}
+@media(min-width:901px){
+ .gearPage :is(.preArea,.gearSection):has(>.fieldModes){
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  column-gap:clamp(12px,1.65vw,28px);
+ }
+ .gearPage :is(.preArea,.gearSection)>:not(.fieldModes,.toolbar,.planToolbar){grid-column:1/-1;min-width:0}
+ .gearPage .fieldModes{order:-3;align-self:center;margin:0}
+ .gearPage .fieldModes button{height:clamp(21px,var(--tools-h) - 12px,32px);min-height:0}
+ .gearPage .planTools button,.gearPage .gearSection .toolbar button{white-space:nowrap}
+}
+@media(min-width:901px) and (max-width:1199px){
+ .main .fieldModes button{padding-inline:9px;min-width:50px}
+ .gearPage .planToolbar .planTools{gap:9px}
+ .gearPage .planTools button{padding-inline:6px}
+ .gearPage .gearSection .toolbar .left:has(.linkBtn) .sampleBtn{display:none}
+ .tools .listShortcut .bar{display:none}
+}
+@media(min-width:901px) and (max-width:1020px){
+ .gearPage .planToolbar .planTools button:not(.linkBtn){padding-inline:4px}
+ .gearPage .planToolbar{gap:6px}
+ .gearPage .planToolbar .planTools{gap:6px}
+ .main .tabs{gap:22px}
+}
+@media(max-width:900px){
+ .main .tabs{width:100%;justify-content:space-between;gap:8px}
+ .main .tabbar .tabs button{min-height:38px}
+ .main .fieldModes button{height:32px}
+ .main .listShortcut .bar{display:none}
+ .main .fieldModes{margin-block:10px 4px}
+}
+@media(max-width:720px){
+ .main .tabs button{padding:0}
+ .main .tools .listShortcut{gap:5px;font-size:14px}
+ .main .gameModes button{min-height:32px}
+ .main .tabs button{font-size:16px}
+ .main.pvp .tabs button{font-size:15px}
+ .main .tools .search{min-width:30px;min-height:34px;justify-content:center}
+}
+@media(max-width:560px){
+ .main .tools .miniBrand{display:flex;width:33px;height:33px}
+ .main .tools .listShortcut b{display:none}
+ .main .gameModes button{padding-inline:11px}
+ .main .tabs{gap:4px}
+ .main.pvp .tabs button{font-size:clamp(14px,3.85vw,16px)}
+ .main .tools{gap:9px}
+ .main .gameModes svg{display:block}
+ .main .tools .help{display:none}
+}
+@media(max-width:375px){
+ .main .gameModes svg{display:none}
+ .main .tools{gap:5px}
+ .main .gameModes button{padding-inline:9px}
+}
+@media(max-width:340px){
+ .main .tools .listShortcut svg{display:none}
+ .main .tabs{gap:3px}
+ .main.pvp .tabs button{font-size:13px}
+}
+
+/* Show the source directly, including every alternative in the detail view. */
+.enchLine .enchCell{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+ align-content:center;gap:3px 8px;padding-block:6px;white-space:normal;
+}
+.enchCell .enchInfo,.enchCell .enchSource{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.28}
+.enchCell .enchInfo strong{margin-right:4px}
+.enchCell .enchSource{grid-column:1/-1;color:#aacacb;font-size:13px;text-wrap:balance;word-break:keep-all}
+.enchCell b{align-self:start;line-height:1.4;font-size:14px}
+.enchSummary .enchSource,.enchChoice .enchSource{color:#c7dbde;line-height:1.45}
+.enchSummary .enchSource{flex-basis:100%}
+.enchChoice .enchSource{margin-top:5px;font-size:14px}
+.enchChoice>div:first-of-type{min-width:0;overflow-wrap:anywhere}
+.enchChoice>div:last-of-type{flex:none}
+.enchantDialog .refs{flex-wrap:wrap;gap:8px 18px}
+@media(max-width:900px){
+ .enchLine{grid-template-columns:86px 60px minmax(0,1fr) minmax(0,1fr) 32px}
+ .enchLine .enchCell{gap:3px 4px}
+ .enchCell .enchSource{font-size:13px}
+ .enchLine .enchInfo,.enchLine .enchSource{order:initial}
+}
+@media(max-width:570px){
+ .enchLine,.enchLine.eth{grid-template-columns:76px minmax(0,1fr) 29px}
+ .enchLine .enchCell:nth-child(4){display:none}
+ .enchLine .enchCell:nth-child(3){gap:4px 6px;padding-block:9px}
+ .enchLine:not(.absent)>small{font-size:12px}
+ .enchLine.absent small{white-space:normal}
+ .enchLine .enchInfo strong{font-size:15px}
+ .enchLine .enchInfo{text-wrap:pretty}
+ .pve .fieldSection .toolbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:nowrap}
+ .pve .fieldSection .toolbar .right{display:flex;margin:0}
+ .pve .fieldSection .toolbar .quiet{font-size:13px;white-space:nowrap;min-height:32px}
+ .enchChoice{gap:9px;padding-inline:9px}
+ .enchChoice h3{font-size:17px}
+}
