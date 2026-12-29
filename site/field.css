@@ -346,3 +346,39 @@ main>.tabbar:first-child{margin-bottom:16px}
  .enchChoice{gap:9px;padding-inline:9px}
  .enchChoice h3{font-size:17px}
 }
+
+/* Compact desktop cells keep the acquisition label beside the item. */
+.bgSection .fieldItemLabel{
+ display:flex;align-items:baseline;align-content:center;flex-wrap:wrap;min-width:0;flex:1;gap:2px clamp(5px,.55vw,10px);text-align:left;
+}
+.gearPage .bgSection .equip .fieldItemLabel strong{
+ min-width:0;max-width:100%;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere;
+ color:var(--q);line-height:1.25;
+}
+.bgSection .fieldOrigin{flex:none;color:#acc9cf;white-space:nowrap;font-size:13px;line-height:1.25}
+.bgSection .equip .rateChip,.bgSection .playerRow .equip>small{flex:none}
+.itemSource:has(div+div)>div{gap:5px;align-items:baseline}
+.itemSource:has(div+div)>div+div{margin-top:5px}
+.itemSource:has(div+div) b{overflow-wrap:anywhere;line-height:1.45}
+.itemSource:has(div+div)>div:last-child:not(:first-child) b{color:#a9ead5}
+@media(max-width:1199px),(min-height:1020px){
+ .bgSection .fieldItemLabel{flex-flow:column nowrap;gap:2px;align-items:flex-start;padding-block:4px}
+ .bgSection .fieldOrigin{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:900px){
+ .bgSection .gearRow .itemGrid,.bgSection .playerRow .equip{min-width:0}
+ .bgSection .gearRow:not(.th) .itemGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bgSection .bgItem .rateChip{align-self:center}
+ .bgSection .fieldItemLabel{padding-block:2px}
+ .bgSection .fieldOrigin{font-size:13px}
+}
+@media(max-width:720px){
+ .bgSection .gearRow:not(.th) .itemGrid{grid-template-columns:minmax(0,1fr)}
+ .bgSection .gearRow.th{display:none}
+ .bgSection .gearRow .bgItem{width:100%;padding:6px 4px}
+ .bgSection .bgItem+.bgItem{border-top:1px solid #ffffff0b}
+ .bgSection .playerRow .equip{gap:9px;padding-block:6px}
+ .gearPage .bgSection .equip .fieldItemLabel strong{font-size:15px}
+ .bgSection .playerRow .equip .gameIcon{width:32px;height:32px}
+ .bgSection .fieldItemLabel{gap:3px}
+}
