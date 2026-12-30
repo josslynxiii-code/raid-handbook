@@ -1,6 +1,6 @@
 # 团前手册 · 魔兽世界无限
 
-[打开团前手册](https://josslynxiii-code.github.io/raid-handbook/)
+[打开团前手册](https://strawberry-wow-forever.github.io/raid-handbook/)
 
 第 12 版公开站，支持九职业团前配装、前100实装、天赋、附魔来源、团本和战场查询。首次访问默认打开 PVE 团前配装。WCL 只链接到公开榜单。清单、进度和自定义加点仅存于访客当前浏览器，不跨域名同步。
 
