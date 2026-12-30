@@ -63,7 +63,7 @@ jobs:
       - name: 读回公网数据并核对发布结果
         run: |
           set -eu
-          base='https://josslynxiii-code.github.io/raid-handbook/'
+          base='https://strawberry-wow-forever.github.io/raid-handbook/'
           for try in $(seq 1 20); do
             sleep 10
             if curl -fsSL --max-time 20 "${base}ledger.json?v=$PUBLISHED_SHA-$try" -o "$RUNNER_TEMP/live.json" &&
