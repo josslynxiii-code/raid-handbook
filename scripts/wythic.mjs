@@ -1,4 +1,4 @@
-// Wythic public parser from v12, with a fetch-based worker pool.
+// Read Wythic public aggregates for the handbook. Only parse the JSON payload.
 export const specs={
  warrior:['arms','fury','protection'],paladin:['holy','protection','retribution'],
  hunter:['beastmastery','marksmanship','survival'],rogue:['assassination','combat','subtlety'],
@@ -302,9 +302,10 @@ export async function fetchRosters(read,items,trees){
    const {cls,mode}=queue.shift();
    const url=link(cls,mode==='pve'?entry[cls]:'pvp');
    let route=url.split('/').pop(),stage='download';
+   let recheck=false;
    async function download(source){
     route=source.split('/').pop();stage='download';
-    const html=await read(source);stage='parse';
+    const html=await read(recheck?source+'?region=all':source);stage='parse';
     const page=readPage(html,cls,mode);stage='validate';
     if(mode==='pve'){
      if(page.d.roles){
@@ -314,7 +315,7 @@ export async function fetchRosters(read,items,trees){
     }else requireData(page.d.pvp?.ready&&page.d.pvp?.builds?.length,cls+' incomplete PvP page');
     return page;
    }
-   try{
+   async function readGroup(){
     let page;
     try{page=await download(url)}
     catch(e){
@@ -335,8 +336,23 @@ export async function fetchRosters(read,items,trees){
       found=rankedSelection(group);
       requireData(found.has(spec),cls+' missing ranked specialization gear');
      }
-     docs.push(...group);
-    }else docs.push(page);
+     return group;
+    }
+    return [page];
+   }
+   try{
+    let group;
+    try{group=await readGroup()}
+    catch(e){
+     // Specialist pages can be cached at different times. Re-read the
+     // entire class once with an explicit global region. Never combine
+     // separate editions or relax the sample/region checks.
+     if(mode!=='pve'||!['scope','ranker-edition'].includes(failureCategory(e)))throw e;
+     console.warn('wythic: rechecking all regions',cls,failureCategory(e));
+     recheck=true;
+     group=await readGroup();
+    }
+    docs.push(...group);
    }catch(e){console.warn('wythic:',cls,mode,route,stage,failureCategory(e));throw e}
   }
  }
