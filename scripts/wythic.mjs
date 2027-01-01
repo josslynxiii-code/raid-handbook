@@ -262,13 +262,35 @@ function summarize(pve,pvp,find,trees,extra=[]){
  requireData(out.pvp.builds.some(b=>b.slots.head)&&rankers.length>0,cls+' incomplete PvP dataset');
  return out
 }
+// Log only fixed error categories and known class/mode/route labels. Never
+// write upstream response text, account data or arbitrary exceptions to logs.
+function failureCategory(e){
+ if(e?.name==='TimeoutError'||e?.name==='AbortError')return 'timeout';
+ if(e?.name==='SyntaxError')return 'invalid-json';
+ const msg=typeof e?.message==='string'?e.message:'';
+ if(/^HTTP [1-5][0-9]{2}$/.test(msg))return msg;
+ if(msg==='fetch failed')return 'network';
+ if(msg==='oversize page')return 'page-size';
+ if(msg.includes('expected public class data not found'))return 'payload';
+ if(msg==='class page scope changed'||msg.includes('incompatible PvE ranker scope'))return 'scope';
+ if(msg.includes('incomplete specialization page')||msg.includes('incomplete PvE ranker specs')||msg.includes('specializations missing'))return 'specialization-coverage';
+ if(msg.includes('invalid PvE ranker sample'))return 'ranker-sample';
+ if(msg.includes('PvE ranker edition changed'))return 'ranker-edition';
+ if(msg.includes('missing ranked specialization gear')||msg.includes('missing gear')||msg.includes('incomplete gear')||msg.includes('missing equipment record'))return 'equipment';
+ if(msg.includes('incomplete PvP page')||msg.includes('PvP dataset changed')||msg.includes('incomplete PvP dataset'))return 'pvp-validation';
+ if(msg.includes('missing tree information')||msg.includes('talent code'))return 'talent';
+ return 'validation';
+}
 export function normalize(pages,{items=[],trees=null}={}){
- const find=catalog(pages,items),output={};
+ let find; const output={};
+ try{find=catalog(pages,items)}
+ catch(e){console.warn('wythic: catalog',failureCategory(e));throw e}
  for(const cls of new Set(pages.filter(x=>x.mode==='pve').map(x=>x.cls))){
   const [pve,...extra]=pages.filter(x=>x.cls===cls&&x.mode==='pve');
   const pvp=pages.find(x=>x.cls===cls&&x.mode==='pvp');
   requireData(pvp,cls+' missing PvP page');
-  output[cls]=summarize(pve,pvp,find,trees,extra)
+  try{output[cls]=summarize(pve,pvp,find,trees,extra)}
+  catch(e){console.warn('wythic: normalize',cls,failureCategory(e));throw e}
  }
  return output;
 }
@@ -279,8 +301,11 @@ export async function fetchRosters(read,items,trees){
   while(queue.length){
    const {cls,mode}=queue.shift();
    const url=link(cls,mode==='pve'?entry[cls]:'pvp');
+   let route=url.split('/').pop(),stage='download';
    async function download(source){
-    const page=readPage(await read(source),cls,mode);
+    route=source.split('/').pop();stage='download';
+    const html=await read(source);stage='parse';
+    const page=readPage(html,cls,mode);stage='validate';
     if(mode==='pve'){
      if(page.d.roles){
       const groups=Object.values(page.d.roles).flatMap(g=>g.stats?.builds||[]);
@@ -289,27 +314,30 @@ export async function fetchRosters(read,items,trees){
     }else requireData(page.d.pvp?.ready&&page.d.pvp?.builds?.length,cls+' incomplete PvP page');
     return page;
    }
-   let page;
-   try{page=await download(url)}
-   catch(e){
-    if(!e.message.includes('incomplete specialization page'))throw e;
-    const backup=specs[cls].map(s=>link(cls,s)).find(p=>p!==url);
-    page=await download(backup);
-   }
-   if(mode==='pve'&&!page.d.roles){
-    const group=[page];
-    let found=rankedSelection(group);
-    for(const spec of expectedSpecs(cls)){
-     if(found.has(spec))continue;
-     const route=alias[spec]||spec;
-     const next=await download(link(cls,spec));
-     requireData(next.props.initialSpec===route,cls+' unexpected PvE specialization route');
-     group.push(next);
-     found=rankedSelection(group);
-     requireData(found.has(spec),cls+' missing ranked specialization gear');
+   try{
+    let page;
+    try{page=await download(url)}
+    catch(e){
+     if(!e.message.includes('incomplete specialization page'))throw e;
+     const backup=specs[cls].map(s=>link(cls,s)).find(p=>p!==url);
+     page=await download(backup);
     }
-    docs.push(...group);
-   }else docs.push(page);
+    if(mode==='pve'&&!page.d.roles){
+     const group=[page];
+     stage='ranked-selection';
+     let found=rankedSelection(group);
+     for(const spec of expectedSpecs(cls)){
+      if(found.has(spec))continue;
+      const next=await download(link(cls,spec));
+      stage='ranked-selection';
+      requireData(next.props.initialSpec===(alias[spec]||spec),cls+' unexpected PvE specialization route');
+      group.push(next);
+      found=rankedSelection(group);
+      requireData(found.has(spec),cls+' missing ranked specialization gear');
+     }
+     docs.push(...group);
+    }else docs.push(page);
+   }catch(e){console.warn('wythic:',cls,mode,route,stage,failureCategory(e));throw e}
   }
  }
  await Promise.all(Array.from({length:5},worker));
