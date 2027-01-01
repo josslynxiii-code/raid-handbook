@@ -189,13 +189,65 @@ function build(doc,b,role,find,trees){
  if(!pvp)requireData(Object.keys(out.enchants).length>=4,id+' missing enchantments');
  return out;
 }
-function summarize(pve,pvp,find,trees){
+// New ranker pages expose one exact top-100 sample per specialization in
+// stats.builds. Only the default and selected specs may include equipment.
+// Never merge equipment, talents, or character samples across pages.
+const rankersSpec=(cls,b)=>cls==='druid'&&b.share?.role==='tank'&&b.trees?.[0]===1?'guardian':specs[cls][b.trees?.[0]];
+const expectedSpecs=cls=>cls==='druid'?[...specs[cls],'guardian']:specs[cls];
+const expectedRole=s=>s==='guardian'||s==='protection'?'tank':
+ (s==='holy'||s==='discipline'||s==='restoration')?'heal':'dps';
+function rankerRows(doc){
+ const {cls,d,props}=doc,scope=props.raidScope,rs=props.raidPick;
+ const expected=expectedSpecs(cls),total=expected.length*100;
+ requireData(doc.mode==='pve'&&!d.roles&&props.initialMode==='pve'&&props.regionKey==='all'&&
+  scope?.status==='ready'&&scope.zone===0&&scope.idx===null&&rs?.zone===0&&rs.idx===null&&
+  scope.basis==='rankers'&&scope.order==='amount'&&scope.days===14&&scope.n===total&&
+  scope.at===Date.parse(d.computedAt)&&d.stats?.ready===true&&d.stats.total===total,
+  cls+' incompatible PvE ranker scope');
+ const rows=new Map();
+ requireData(Array.isArray(d.stats.builds)&&d.stats.builds.length===expected.length,cls+' incomplete PvE ranker specs');
+ for(const b of d.stats.builds){
+  const spec=rankersSpec(cls,b),role=b.share?.role;
+  requireData(expected.includes(spec)&&!rows.has(spec)&&b.trees?.length===1&&
+   role===expectedRole(spec)&&b.count===100&&b.basisN===100&&b.rankers?.length===100&&
+   b.rankers.every((r,i)=>typeof r.key==='string'&&r.key&&Number.isFinite(r.amount)&&
+    r.metric===(role==='heal'?'hps':'dps')&&(!i||b.rankers[i-1].amount>=r.amount))&&
+   new Set(b.rankers.map(r=>r.key)).size===100,
+   cls+' invalid PvE ranker sample');
+  rows.set(spec,{doc,b,role});
+ }
+ return rows;
+}
+function rankerEdition(doc,rows){
+ return JSON.stringify([doc.d.computedAt,...[...rows].sort(([a],[b])=>a.localeCompare(b)).map(([spec,{b,role}])=>
+  [spec,role,b.count,b.basisN,b.pct,b.code,b.codeCount,b.share?.n,b.share?.of,b.rankers.map(r=>[r.key,r.metric,r.amount])])]);
+}
+function rankedSelection(docs){
+ const first=docs[0],initial=rankerRows(first),edition=rankerEdition(first,initial),selected=new Map();
+ for(const doc of docs){
+  const rows=doc===first?initial:rankerRows(doc);
+  requireData(rankerEdition(doc,rows)===edition,doc.cls+' PvE ranker edition changed');
+  for(const [spec,row] of rows)
+   if(row.b.gear?.slots?.length&&!selected.has(spec))selected.set(spec,row);
+ }
+ return selected;
+}
+function summarize(pve,pvp,find,trees,extra=[]){
  const cls=pve.cls,out={cls,pve:{}};
- for(const [role,r] of Object.entries(pve.d.roles||{})){
-  for(const b of r.stats?.builds||[]){
-   const result=build(pve,b,role,find,trees);
+ if(pve.d.roles){
+  requireData(!extra.length,cls+' unexpected extra class page');
+  for(const [role,r] of Object.entries(pve.d.roles)){
+   for(const b of r.stats?.builds||[]){
+    const result=build(pve,b,role,find,trees);
+    requireData(!out.pve[result.id],result.id+' duplicate specialization');
+    out.pve[result.id]=result
+   }
+  }
+ }else{
+  for(const {doc,b,role} of rankedSelection([pve,...extra]).values()){
+   const result=build(doc,b,role,find,trees);
    requireData(!out.pve[result.id],result.id+' duplicate specialization');
-   out.pve[result.id]=result
+   out.pve[result.id]=result;
   }
  }
  requireData(Object.keys(out.pve).length===(cls==='druid'?4:3),cls+' specializations missing');
@@ -212,10 +264,11 @@ function summarize(pve,pvp,find,trees){
 }
 export function normalize(pages,{items=[],trees=null}={}){
  const find=catalog(pages,items),output={};
- for(const pve of pages.filter(x=>x.mode==='pve')){
-  const pvp=pages.find(x=>x.cls===pve.cls&&x.mode==='pvp');
-  requireData(pvp,pve.cls+' missing PvP page');
-  output[pve.cls]=summarize(pve,pvp,find,trees)
+ for(const cls of new Set(pages.filter(x=>x.mode==='pve').map(x=>x.cls))){
+  const [pve,...extra]=pages.filter(x=>x.cls===cls&&x.mode==='pve');
+  const pvp=pages.find(x=>x.cls===cls&&x.mode==='pvp');
+  requireData(pvp,cls+' missing PvP page');
+  output[cls]=summarize(pve,pvp,find,trees,extra)
  }
  return output;
 }
@@ -229,17 +282,34 @@ export async function fetchRosters(read,items,trees){
    async function download(source){
     const page=readPage(await read(source),cls,mode);
     if(mode==='pve'){
-     const groups=Object.values(page.d.roles||{}).flatMap(g=>g.stats?.builds||[]);
-     requireData(groups.length===(cls==='druid'?4:3),cls+' incomplete specialization page');
+     if(page.d.roles){
+      const groups=Object.values(page.d.roles).flatMap(g=>g.stats?.builds||[]);
+      requireData(groups.length===expectedSpecs(cls).length,cls+' incomplete specialization page');
+     }else rankerRows(page);
     }else requireData(page.d.pvp?.ready&&page.d.pvp?.builds?.length,cls+' incomplete PvP page');
     return page;
    }
-   try{docs.push(await download(url))}
+   let page;
+   try{page=await download(url)}
    catch(e){
     if(!e.message.includes('incomplete specialization page'))throw e;
     const backup=specs[cls].map(s=>link(cls,s)).find(p=>p!==url);
-    docs.push(await download(backup));
+    page=await download(backup);
    }
+   if(mode==='pve'&&!page.d.roles){
+    const group=[page];
+    let found=rankedSelection(group);
+    for(const spec of expectedSpecs(cls)){
+     if(found.has(spec))continue;
+     const route=alias[spec]||spec;
+     const next=await download(link(cls,spec));
+     requireData(next.props.initialSpec===route,cls+' unexpected PvE specialization route');
+     group.push(next);
+     found=rankedSelection(group);
+     requireData(found.has(spec),cls+' missing ranked specialization gear');
+    }
+    docs.push(...group);
+   }else docs.push(page);
   }
  }
  await Promise.all(Array.from({length:5},worker));
